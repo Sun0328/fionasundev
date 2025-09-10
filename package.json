@@ -11,6 +11,12 @@
   },
   "dependencies": {
     "@clerk/nextjs": "^6.19.1",
+    "@embedpdf/core": "^1.1.1",
+    "@embedpdf/engines": "^1.1.1",
+    "@embedpdf/plugin-loader": "^1.1.1",
+    "@embedpdf/plugin-render": "^1.1.1",
+    "@embedpdf/plugin-scroll": "^1.1.1",
+    "@embedpdf/plugin-viewport": "^1.1.1",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
     "@mui/icons-material": "^7.0.2",

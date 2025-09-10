@@ -3,6 +3,7 @@ import { Navbar } from './Navbar'
 import { Avatar } from './Avatar'
 import AdminPanel from './AdminPanel'
 import Link from "next/link";
+import ContactPageOutlinedIcon from '@mui/icons-material/ContactPageOutlined';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import PersonAddAltIcon from '@mui/icons-material/PersonAddAlt';
 import {
@@ -16,10 +17,12 @@ import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 
 export const Header = () => {
-
   const { user } = useUser();
   const pathname = usePathname();
   const isHomePage = pathname === "/";
+
+  // PDF file
+  const resumePDFUrl = "/resume/Fiona_Sun.pdf";
 
   return (
     <header className="w-full py-2 mt-2">
@@ -31,7 +34,7 @@ export const Header = () => {
             <Navbar />
           </div>
         </div>
-        
+
         {/* Avatar and Auth on the same row */}
         <div className="flex justify-between items-center w-full">
           {/* Avatar - left side */}
@@ -57,13 +60,23 @@ export const Header = () => {
               </motion.div>
             </Link>
           </div>
-          
-          {/* Github and Auth buttons - right side */}
+
+          {/* Resume, Github and Auth - header right side */}
           <div className="flex items-center justify-end space-x-3">
+
+            {/* Resume pdf link */}
+            <Link
+              href={resumePDFUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-3xl text-white hover:text-gray-400 transition-transform duration-200 hover:scale-110"
+            >
+              <ContactPageOutlinedIcon fontSize="inherit" />
+            </Link>
 
             <Link href="https://github.com/Sun0328/my-profile-site" target="_blank" rel="noopener noreferrer">
               <div className="text-2xl text-white hover:text-gray-400 transition-transform duration-200 hover:scale-110">
-                <GitHubIcon fontSize="inherit"/>
+                <GitHubIcon fontSize="inherit" />
               </div>
             </Link>
 
@@ -82,7 +95,7 @@ export const Header = () => {
                     p-1
                   "
                 >
-                  <PersonAddAltIcon fontSize="inherit"/>
+                  <PersonAddAltIcon fontSize="inherit" />
                 </div>
               </SignInButton>
             </SignedOut>
@@ -96,7 +109,7 @@ export const Header = () => {
           </div>
         </div>
       </div>
-      
+
       {/* Desktop layout: single row with three components */}
       <div className="hidden lg:flex lg:flex-row lg:items-center lg:justify-between mt-2">
         {/* Avatar - left */}
@@ -120,22 +133,33 @@ export const Header = () => {
             <Avatar />
           </motion.div>
         </Link>
-        
+
         {/* Navbar - center */}
         <div>
           <Navbar />
         </div>
-        
-        {/* Auth - right */}
+
+        {/* Resume, Github, Auth - right */}
         <div className="flex items-center justify-end space-x-6">
           <div className="text-3xl text-white cursor-pointer hover:text-gray-400 transition-transform duration-200 hover:scale-110">
           </div>
 
+          {/* Resume pdf link */}
+          <Link
+            href={resumePDFUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-4xl text-white hover:text-gray-400 transition-transform duration-200 hover:scale-110"
+          >
+            <ContactPageOutlinedIcon fontSize="inherit" />
+          </Link>
+
           <Link href="https://github.com/Sun0328/my-profile-site" target="_blank" rel="noopener noreferrer">
             <div className="text-3xl text-white hover:text-gray-400 transition-transform duration-200 hover:scale-110">
-              <GitHubIcon fontSize="inherit"/>
+              <GitHubIcon fontSize="inherit" />
             </div>
           </Link>
+
           <SignedOut>
             <SignInButton mode="modal">
               <div
@@ -151,16 +175,16 @@ export const Header = () => {
                   p-1
                 "
               >
-                <PersonAddAltIcon fontSize="inherit"/>
+                <PersonAddAltIcon fontSize="inherit" />
               </div>
             </SignInButton>
           </SignedOut>
 
           <SignedIn>
             <UserButton />
-              <div className="text-2xl text-white hover:text-gray-400 transition-transform duration-200 hover:scale-110">
-                {user?.publicMetadata.role === "admin" && <AdminPanel />}
-              </div>
+            <div className="text-2xl text-white hover:text-gray-400 transition-transform duration-200 hover:scale-110">
+              {user?.publicMetadata.role === "admin" && <AdminPanel />}
+            </div>
           </SignedIn>
         </div>
       </div>
