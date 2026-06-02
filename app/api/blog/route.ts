@@ -1,8 +1,7 @@
 // app/api/blogs/route.ts
-import { PrismaClient } from '@prisma/client';
 import { NextResponse } from 'next/server';
-
-const prisma = new PrismaClient();
+import { revalidateTag } from 'next/cache';
+import { prisma } from '@/lib/prisma';
 
 // GET: get all blogs
 export async function GET() {
@@ -10,13 +9,12 @@ export async function GET() {
     const blogs = await prisma.blog.findMany({
       orderBy: { created_at: 'desc' },
     });
-  
-    // BigInt to string
+
     const serialized = blogs.map((blog) => ({
       ...blog,
       id: blog.id.toString(),
     }));
-  
+
     return NextResponse.json(serialized);
   } catch (error) {
     console.error('Error fetching blogs:', error);
@@ -31,8 +29,7 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const data = await request.json();
-    
-    // validate the required fields
+
     if (!data.title || !data.author || !data.content) {
       return NextResponse.json(
         { error: 'Missing required fields' },
@@ -40,7 +37,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // create a new blog
     const blog = await prisma.blog.create({
       data: {
         title: data.title,
@@ -50,7 +46,8 @@ export async function POST(request: Request) {
       },
     });
 
-    // return the created blog data
+    revalidateTag('blogs');
+
     return NextResponse.json({
       ...blog,
       id: blog.id.toString(),

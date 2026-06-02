@@ -7,7 +7,7 @@ export default function AboutMe() {
   return (
     <Card
       sx={{
-        maxWidth: 400,
+        maxWidth: 520,
         width: '100%',
         borderRadius: 3,
         backgroundColor: 'rgba(255, 255, 255, 0.05)',

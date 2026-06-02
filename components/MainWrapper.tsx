@@ -17,7 +17,7 @@ export const MainWrapper = () => {
         <section className="flex w-full my-6 flex-col md:flex-row gap-4">
 
           {/* Right side - Shows first on mobile */}
-          <div className="w-full md:w-2/5 flex flex-col items-center justify-start mt-6 space-y-8 order-first md:order-last">
+          <div className="w-full md:w-2/5 flex flex-col items-center md:items-end justify-start mt-6 md:mt-22 space-y-8 order-first md:order-last">
             <AboutMe />
             <Stack />
           </div>

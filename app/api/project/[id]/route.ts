@@ -1,16 +1,14 @@
 import { NextResponse } from 'next/server'
-import { PrismaClient } from '@prisma/client'
-
-const prisma = new PrismaClient()
+import { revalidateTag } from 'next/cache'
+import { prisma } from '@/lib/prisma'
 
 export async function DELETE(
   request: Request,
-  { params }: { params: Promise<{ id: string }> }  
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params
 
   try {
-    // check if the blog exists
     const project = await prisma.project.findUnique({
       where: { id: BigInt(id) }
     })
@@ -19,10 +17,11 @@ export async function DELETE(
       return NextResponse.json({ error: 'Project not found' }, { status: 404 })
     }
 
-    // delete the project
     await prisma.project.delete({
       where: { id: BigInt(id) }
     })
+
+    revalidateTag('projects')
 
     return NextResponse.json({ message: 'Project deleted successfully' })
   } catch (error) {
@@ -32,4 +31,4 @@ export async function DELETE(
       { status: 500 }
     )
   }
-} 
+}

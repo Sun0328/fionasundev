@@ -10,7 +10,7 @@ import { motion } from "framer-motion";
 const aboutJSON = `{
   \n  "name": "Fiona Sun",
   "MBTI": "infp",
-  "role": "IT New Grad",
+  "role": "Junior Software Developer",
   "motto": "Make Something Wonderful!"
 }`;
 
@@ -51,8 +51,8 @@ export default function Info() {
             className="text-xl text-[#E5E7EB] tracking-wide leading-relaxed my-6"
             style={{ fontFamily: "'JetBrains Mono', 'Fira Code', monospace" }}
           >
-            I'm a master student at University of Auckland majoring in Information Technology. 
-            Passionate about developing applications that merge purpose with aesthetics.
+            I'm a Junior Software Developer with a Master's in Information Technology from the University of Auckland.
+            Passionate about developing applications that merge purpose with aesthetics, and interested in AI automation.
           </p>
         </div>
         

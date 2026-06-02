@@ -1,9 +1,10 @@
-"use client";
-
 import BlogList from "@/components/BlogList";
 import Image from "next/image";
+import { getBlogs } from "@/lib/data";
 
-export default function LatestPost() {
+export default async function LatestPost() {
+  const blogs = await getBlogs();
+
   return (
     <div>
       <div className="flex items-center gap-2 mb-8">
@@ -16,7 +17,7 @@ export default function LatestPost() {
         <h2 className="text-3xl text-[#E5E7EB] ml-2">Latest Update</h2>
       </div>
       <div className="flex flex-col">
-        <BlogList />
+        <BlogList blogs={blogs} />
       </div>
     </div>
   );

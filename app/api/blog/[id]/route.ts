@@ -1,5 +1,6 @@
 // app/api/blog/[id]/route.ts
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 import type { blog } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 
@@ -40,6 +41,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Blog not found' }, { status: 404 });
     }
     await prisma.blog.delete({ where: { id: BigInt(id) } });
+    revalidateTag('blogs');
     return NextResponse.json({ message: 'Blog deleted successfully' });
   } catch (e) {
     console.error('Error deleting blog:', e);

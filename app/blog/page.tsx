@@ -2,8 +2,11 @@
 import BlogList from '@/components/BlogList';
 import FloatingContent from "@/components/animations/FloatingContent";
 import ArticleIcon from '@mui/icons-material/Article';
+import { getBlogs } from '@/lib/data';
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const blogs = await getBlogs();
+
   return (
     <div className="mx-auto mb-6">
       <FloatingContent>
@@ -12,7 +15,7 @@ export default function BlogPage() {
           <ArticleIcon className="text-3xl text-gray-300" />
         </div>
         <div className="flex flex-col w-full md:w-[80%]">
-          <BlogList />
+          <BlogList blogs={blogs} />
         </div>
       </FloatingContent>
     </div>
