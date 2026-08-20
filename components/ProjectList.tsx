@@ -9,8 +9,8 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
   }
 
   return (
-    <div className="w-full md:w-[80%]">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div className="w-full">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 justify-items-center max-w-6xl mx-auto">
         {projects.map((project) => (
           <Link
             href={project.link || ''}

@@ -1,0 +1,31 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Runs at 09:00 UTC on days 1, 6, 11, 16, 21, 26, 31 of each month (~every 5 days),
+    # well within Supabase's 7-day free-tier pause window.
+    - cron: '0 9 */5 * *'
+  workflow_dispatch: # allows manual runs from the Actions tab
+
+jobs:
+  ping:
+    name: Visit site to keep database active
+    runs-on: ubuntu-latest
+
+    steps:
+      # /api/project runs a direct Prisma query against Supabase on every request,
+      # so hitting it guarantees real database activity (pages alone can be served
+      # from Vercel's data cache).
+      - name: Ping project API (direct DB query)
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-delay 10 \
+            "https://fionasundev.vercel.app/api/project" > /dev/null
+          echo "API ping OK"
+
+      - name: Visit site pages
+        run: |
+          for path in "/" "/blog" "/project"; do
+            curl --fail --silent --show-error --retry 3 --retry-delay 10 \
+              "https://fionasundev.vercel.app${path}" > /dev/null
+            echo "Visited ${path}"
+          done
